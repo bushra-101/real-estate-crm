@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<div class="cards">
+  <div class="card">Clients: {{ total_clients }}</div>
+  <div class="card">Properties: {{ total_properties }}</div>
+  <div class="card">Deals: {{ total_deals }}</div>
+  <div class="card">Closed Deals: {{ closed_deals }}</div>
+</div>
+
+<!-- Pie Chart Container -->
+<div class="chart-container">
+  <canvas id="dealChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('dealChart').getContext('2d');
+new Chart(ctx, {
+  type: 'pie',
+  data: {
+    labels: ['Closed', 'Pending'],
+    datasets: [{
+      data: [{{ closed_deals }}, {{ total_deals - closed_deals }}],
+      backgroundColor: ['#4CAF50', '#FF9800']
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom'
+      }
+    }
+  }
+});
+</script>
+
+<style>
+.chart-container {
+  width: 300px;     /* smaller width */
+  height: 300px;    /* smaller height */
+  margin: 30px auto; /* center the chart and add spacing */
+}
+</style>
+
+{% endblock %}

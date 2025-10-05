@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Deals - Real Estate CRM</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header>
+    <h1>Real Estate CRM</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/clients">Clients</a>
+      <a href="/properties">Properties</a>
+      <a href="/deals">Deals</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Manage Deals</h2>
+
+    <!-- Add Deal Form -->
+    <form method="POST">
+      <label for="client">Client:</label>
+      <select name="client" id="client" required>
+        {% for c in clients %}
+          <option value="{{ c._id }}">{{ c.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="property">Property:</label>
+      <select name="property" id="property" required>
+        {% for p in properties %}
+          <option value="{{ p._id }}">{{ p.title }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="status">Status:</label>
+      <select name="status" id="status">
+        <option>Open</option>
+        <option>Closed</option>
+        <option>Pending</option>
+      </select>
+
+      <button type="submit">Add Deal</button>
+    </form>
+
+    <!-- Deals Table -->
+    <h3>All Deals</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Property</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in deals %}
+        <tr>
+          <td>{{ d.client_name }}</td>
+          <td>{{ d.property_title }}</td>
+          <td>{{ d.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  </main>
+
+</body>
+</html>

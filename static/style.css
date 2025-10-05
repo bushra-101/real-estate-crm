@@ -1,0 +1,46 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #333;
+  margin: 0;
+}
+header {
+  background: #004080;
+  color: white;
+  padding: 10px 20px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 15px;
+}
+main {
+  padding: 20px;
+}
+.cards {
+  display: flex;
+  gap: 10px;
+}
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 6px;
+  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 15px;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+th {
+  background: #e3f2fd;
+}
+form input, form select, form button {
+  margin-right: 10px;
+  padding: 5px;
+}

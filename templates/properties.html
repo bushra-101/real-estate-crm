@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Properties</h2>
+
+<form method="POST">
+  <input type="text" name="title" placeholder="Title" required>
+  <input type="text" name="location" placeholder="Location" required>
+  <input type="text" name="price" placeholder="Price" required>
+
+  <select name="status">
+    <option>Available</option>
+    <option>Sold</option>
+    <option>Under Negotiation</option>
+  </select>
+
+  <button type="submit">Add Property</button>
+</form>
+
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Location</th>
+    <th>Price</th>
+    <th>Status</th>
+  </tr>
+  {% for p in properties %}
+  <tr>
+    <td>{{ p.title }}</td>
+    <td>{{ p.location }}</td>
+    <td>{{ p.price }}</td>
+    <td>{{ p.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
